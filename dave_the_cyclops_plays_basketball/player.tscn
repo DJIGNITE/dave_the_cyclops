@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://3qi6ytne16ua"]
+
+[ext_resource type="Script" uid="uid://sl4wh7nr68m0" path="res://player.gd" id="1_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://kjckq1qmj6jy" path="res://pixel_art/player_still_1.png" id="1_sweqy"]
+[ext_resource type="Texture2D" uid="uid://dx3b6drhmb3ns" path="res://pixel_art/player_still_2.png" id="2_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://c4v86ege8feel" path="res://pixel_art/player_walking_2.png" id="3_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://clfd73aim60ru" path="res://pixel_art/player_walking_1.png" id="5_b26j0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n7ghd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2hs0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2hs0m")
+}],
+"loop": 1,
+"name": &"crouch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_sweqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_sweqy")
+}],
+"loop": 1,
+"name": &"stopped",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b26j0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_b26j0")
+}],
+"loop": 1,
+"name": &"turn_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_1jxqw")
+}],
+"loop": 1,
+"name": &"turn_right",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j7c20"]
+radius = 61.0
+height = 166.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0qle8"]
+radius = 68.0
+height = 188.0
+
+[node name="player" type="CharacterBody2D" unique_id=2100206361]
+script = ExtResource("1_2hs0m")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1907228808]
+sprite_frames = SubResource("SpriteFrames_n7ghd")
+animation = &"stopped"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=366274933]
+shape = SubResource("CapsuleShape2D_j7c20")
+
+[node name="pickup_radius" type="Area2D" parent="." unique_id=1718516044]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickup_radius" unique_id=529110702]
+shape = SubResource("CapsuleShape2D_0qle8")

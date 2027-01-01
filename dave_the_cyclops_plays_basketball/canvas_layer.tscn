@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://l31ooxm4bd4i"]
+
+[ext_resource type="Texture2D" uid="uid://d4csxq37wx84r" path="res://pixel_art/bkg.png" id="1_v2lfg"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2049221084]
+
+[node name="Bkg" type="Sprite2D" parent="." unique_id=134909227]
+position = Vector2(576.5, 284.5)
+scale = Vector2(0.9608333, 0.6322222)
+texture = ExtResource("1_v2lfg")
